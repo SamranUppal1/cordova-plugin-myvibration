@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin id="cordova-plugin-myvibration" version="1.0.0"
+  xmlns="http://apache.org/cordova/ns/plugins/1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <name>MyVibration</name>
+  <description>Simple vibration plugin for OutSystems</description>
+
+  <js-module src="www/VibrationPlugin.js" name="VibrationPlugin">
+    <clobbers target="cordova.plugins.VibrationPlugin" />
+  </js-module>
+
+  <!-- Android -->
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="VibrationPlugin">
+        <param name="android-package" value="com.example.vibration.VibrationPlugin"/>
+      </feature>
+    </config-file>
+    <config-file target="AndroidManifest.xml" parent="/*">
+      <uses-permission android:name="android.permission.VIBRATE"/>
+    </config-file>
+    <source-file src="src/android/VibrationPlugin.java"
+      target-dir="src/com/example/vibration"/>
+  </platform>
+
+  <!-- iOS -->
+  <platform name="ios">
+    <config-file target="config.xml" parent="/*">
+      <feature name="VibrationPlugin">
+        <param name="ios-package" value="VibrationPlugin"/>
+      </feature>
+    </config-file>
+    <source-file src="src/ios/VibrationPlugin.swift"/>
+  </platform>
+
+</plugin>
