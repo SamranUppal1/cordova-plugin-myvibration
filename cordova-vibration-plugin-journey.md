@@ -191,28 +191,8 @@ cordova.plugins.VibrationPlugin.vibratePattern(
 
 ---
 
-## What Failed and Why
 
-### ❌ Failure 1 — Wrong repo folder structure
-
-**What happened:** Plugin files were pushed inside a subfolder `cordova-plugin-vibration/` instead of at the repo root.
-
-**Error:** MABS couldn't find `plugin.xml`.
-
-**Fix:**
-```bash
-git mv cordova-plugin-vibration/plugin.xml plugin.xml
-git mv cordova-plugin-vibration/www www
-git mv cordova-plugin-vibration/src src
-git commit -m "Fix: move plugin files to repo root"
-git push
-```
-
-**Rule:** `plugin.xml` must always be at the repo root — not inside any subfolder.
-
----
-
-### ❌ Failure 2 — Plain GitHub URL failed in MABS (OS-MABS-PLG-50002)
+### ❌ Failure 1 — Plain GitHub URL failed in MABS (OS-MABS-PLG-50002)
 
 **What happened:** Used the plain GitHub repo URL in Extensibility Configurations.
 
@@ -238,7 +218,7 @@ git push
 
 ---
 
-### ❌ Failure 3 — npm publish blocked by E403
+### ❌ Failure 2 — npm publish blocked by E403
 
 **What happened:** Running `npm publish` returned:
 
@@ -268,7 +248,7 @@ npm publish
 
 ---
 
-### ❌ Failure 4 — Plugin loaded but no vibration felt
+### ❌ Failure 3 — Plugin loaded but no vibration felt
 
 **What happened:** Console showed "Plugin found! Attempting vibrate..." and "Vibrated!" — success callbacks firing correctly — but no physical vibration.
 
